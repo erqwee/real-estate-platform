@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <h1>🏠 Real Estate Platform</h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-section="properties">Properties</button>
+                <button class="nav-btn" data-section="realtors">Realtors</button>
+                <button class="nav-btn" data-section="agencies">Agencies</button>
+            </nav>
+        </header>
+
+        <!-- Properties Section -->
+        <section id="properties-section" class="section active">
+            <div class="section-header">
+                <h2>Property Listings</h2>
+                <button class="btn btn-primary" onclick="showAddPropertyModal()">+ Add Property</button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label>City:</label>
+                    <input type="text" id="filterCity" placeholder="Enter city">
+                </div>
+                <div class="filter-group">
+                    <label>Property Type:</label>
+                    <select id="filterType">
+                        <option value="">All Types</option>
+                        <option value="HOUSE">House</option>
+                        <option value="APARTMENT">Apartment</option>
+                        <option value="CONDO">Condo</option>
+                        <option value="TOWNHOUSE">Townhouse</option>
+                        <option value="LAND">Land</option>
+                        <option value="COMMERCIAL">Commercial</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Min Price:</label>
+                    <input type="number" id="filterMinPrice" placeholder="Min $">
+                </div>
+                <div class="filter-group">
+                    <label>Max Price:</label>
+                    <input type="number" id="filterMaxPrice" placeholder="Max $">
+                </div>
+                <div class="filter-group">
+                    <label>Min Bedrooms:</label>
+                    <input type="number" id="filterBedrooms" placeholder="Beds">
+                </div>
+                <button class="btn btn-secondary" onclick="searchProperties()">Search</button>
+                <button class="btn btn-secondary" onclick="loadProperties()">Reset</button>
+            </div>
+
+            <!-- Properties List -->
+            <div id="properties-list" class="items-grid"></div>
+        </section>
+
+        <!-- Realtors Section -->
+        <section id="realtors-section" class="section">
+            <div class="section-header">
+                <h2>Realtors</h2>
+                <button class="btn btn-primary" onclick="showAddRealtorModal()">+ Add Realtor</button>
+            </div>
+
+            <!-- Realtors Filter -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Agency:</label>
+                    <select id="filterRealtorAgency">
+                        <option value="">All Agencies</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select id="filterRealtorStatus">
+                        <option value="">All</option>
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" onclick="filterRealtors()">Filter</button>
+                <button class="btn btn-secondary" onclick="loadRealtors()">Reset</button>
+            </div>
+
+            <!-- Realtors List -->
+            <div id="realtors-list" class="items-grid"></div>
+        </section>
+
+        <!-- Agencies Section -->
+        <section id="agencies-section" class="section">
+            <div class="section-header">
+                <h2>Real Estate Agencies</h2>
+                <button class="btn btn-primary" onclick="showAddAgencyModal()">+ Add Agency</button>
+            </div>
+
+            <!-- Agencies Filter -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label>City:</label>
+                    <input type="text" id="filterAgencyCity" placeholder="Enter city">
+                </div>
+                <div class="filter-group">
+                    <label>State:</label>
+                    <input type="text" id="filterAgencyState" placeholder="State">
+                </div>
+                <button class="btn btn-secondary" onclick="filterAgencies()">Filter</button>
+                <button class="btn btn-secondary" onclick="loadAgencies()">Reset</button>
+            </div>
+
+            <!-- Agencies List -->
+            <div id="agencies-list" class="items-grid"></div>
+        </section>
+    </div>
+
+    <!-- Property Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('propertyModal')">&times;</span>
+            <h2 id="propertyModalTitle">Add Property</h2>
+            <form id="propertyForm" onsubmit="saveProperty(event)">
+                <input type="hidden" id="propertyId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Title*</label>
+                        <input type="text" id="propertyTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Type*</label>
+                        <select id="propertyType" required>
+                            <option value="HOUSE">House</option>
+                            <option value="APARTMENT">Apartment</option>
+                            <option value="CONDO">Condo</option>
+                            <option value="TOWNHOUSE">Townhouse</option>
+                            <option value="LAND">Land</option>
+                            <option value="COMMERCIAL">Commercial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="propertyDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Address*</label>
+                        <input type="text" id="propertyAddress" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City*</label>
+                        <input type="text" id="propertyCity" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>State*</label>
+                        <input type="text" id="propertyState" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code*</label>
+                        <input type="text" id="propertyZipCode" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price*</label>
+                        <input type="number" id="propertyPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Square Feet*</label>
+                        <input type="number" id="propertySquareFeet" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bedrooms*</label>
+                        <input type="number" id="propertyBedrooms" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Bathrooms*</label>
+                        <input type="number" id="propertyBathrooms" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Year Built</label>
+                        <input type="number" id="propertyYearBuilt">
+                    </div>
+                    <div class="form-group">
+                        <label>Parking Spaces</label>
+                        <input type="number" id="propertyParkingSpaces">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status*</label>
+                        <select id="propertyStatus" required>
+                            <option value="AVAILABLE">Available</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="SOLD">Sold</option>
+                            <option value="RENTED">Rented</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Realtor*</label>
+                        <select id="propertyRealtor" required>
+                            <option value="">Select Realtor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Agency*</label>
+                        <select id="propertyAgency" required>
+                            <option value="">Select Agency</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="propertyHasGarden">
+                            Has Garden
+                        </label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="propertyHasPool">
+                            Has Pool
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('propertyModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Realtor Modal -->
+    <div id="realtorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('realtorModal')">&times;</span>
+            <h2 id="realtorModalTitle">Add Realtor</h2>
+            <form id="realtorForm" onsubmit="saveRealtor(event)">
+                <input type="hidden" id="realtorId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name*</label>
+                        <input type="text" id="realtorFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name*</label>
+                        <input type="text" id="realtorLastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email*</label>
+                        <input type="email" id="realtorEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone*</label>
+                        <input type="tel" id="realtorPhone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>License Number*</label>
+                        <input type="text" id="realtorLicenseNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Years of Experience</label>
+                        <input type="number" id="realtorYearsOfExperience">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Specialization</label>
+                    <input type="text" id="realtorSpecialization" placeholder="e.g., Luxury Residential">
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="realtorBio" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Agency*</label>
+                        <select id="realtorAgency" required>
+                            <option value="">Select Agency</option>
+                        </select>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="realtorActive" checked>
+                            Active
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('realtorModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Agency Modal -->
+    <div id="agencyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('agencyModal')">&times;</span>
+            <h2 id="agencyModalTitle">Add Agency</h2>
+            <form id="agencyForm" onsubmit="saveAgency(event)">
+                <input type="hidden" id="agencyId">
+                
+                <div class="form-group">
+                    <label>Agency Name*</label>
+                    <input type="text" id="agencyName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email*</label>
+                        <input type="email" id="agencyEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone*</label>
+                        <input type="tel" id="agencyPhone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Address*</label>
+                    <input type="text" id="agencyAddress" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City*</label>
+                        <input type="text" id="agencyCity" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State*</label>
+                        <input type="text" id="agencyState" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code*</label>
+                        <input type="text" id="agencyZipCode" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>License Number*</label>
+                        <input type="text" id="agencyLicenseNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Founded Year</label>
+                        <input type="number" id="agencyFoundedYear">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="url" id="agencyWebsite" placeholder="https://example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="agencyDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="agencyActive" checked>
+                        Active
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('agencyModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

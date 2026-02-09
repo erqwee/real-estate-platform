@@ -1,0 +1,364 @@
+{
+  "info": {
+    "name": "Real Estate Platform API",
+    "description": "API endpoints for Real Estate Listing Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Agencies",
+      "item": [
+        {
+          "name": "Get All Agencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/agencies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "agencies"]
+            }
+          }
+        },
+        {
+          "name": "Get Agency by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/agencies/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "agencies", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Agency",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Elite Properties Inc\",\n  \"address\": \"999 Business Park\",\n  \"city\": \"Chicago\",\n  \"state\": \"IL\",\n  \"zipCode\": \"60601\",\n  \"phone\": \"312-555-9999\",\n  \"email\": \"info@eliteproperties.com\",\n  \"website\": \"www.eliteproperties.com\",\n  \"description\": \"Premium real estate services\",\n  \"licenseNumber\": \"LIC-IL-99999\",\n  \"foundedYear\": 2020,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/agencies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "agencies"]
+            }
+          }
+        },
+        {
+          "name": "Update Agency",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Elite Properties Inc - Updated\",\n  \"address\": \"999 Business Park\",\n  \"city\": \"Chicago\",\n  \"state\": \"IL\",\n  \"zipCode\": \"60601\",\n  \"phone\": \"312-555-9999\",\n  \"email\": \"info@eliteproperties.com\",\n  \"website\": \"www.eliteproperties.com\",\n  \"description\": \"Premium real estate services - Updated\",\n  \"licenseNumber\": \"LIC-IL-99999\",\n  \"foundedYear\": 2020,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/agencies/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "agencies", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Agencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/agencies/active",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "agencies", "active"]
+            }
+          }
+        },
+        {
+          "name": "Deactivate Agency",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/agencies/1/deactivate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "agencies", "1", "deactivate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Realtors",
+      "item": [
+        {
+          "name": "Get All Realtors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/realtors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "realtors"]
+            }
+          }
+        },
+        {
+          "name": "Get Realtor by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/realtors/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "realtors", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Realtor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"David\",\n  \"lastName\": \"Wilson\",\n  \"email\": \"david.wilson@agency.com\",\n  \"phone\": \"555-123-4567\",\n  \"licenseNumber\": \"REL-TEST-999\",\n  \"bio\": \"Experienced realtor specializing in residential properties\",\n  \"yearsOfExperience\": 7,\n  \"specialization\": \"Residential\",\n  \"agency\": {\n    \"id\": 1\n  },\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/realtors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "realtors"]
+            }
+          }
+        },
+        {
+          "name": "Get Realtors by Agency",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/realtors/agency/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "realtors", "agency", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Realtors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/realtors/active",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "realtors", "active"]
+            }
+          }
+        },
+        {
+          "name": "Get Realtor Property Count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/realtors/1/property-count",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "realtors", "1", "property-count"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "Get All Properties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/properties",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "Get Property by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/properties/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Property",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Beautiful Downtown Apartment\",\n  \"description\": \"Spacious 2-bedroom apartment in prime location\",\n  \"address\": \"123 Main St\",\n  \"city\": \"New York\",\n  \"state\": \"NY\",\n  \"zipCode\": \"10001\",\n  \"price\": 850000,\n  \"bedrooms\": 2,\n  \"bathrooms\": 2,\n  \"squareFeet\": 1200,\n  \"propertyType\": \"APARTMENT\",\n  \"status\": \"AVAILABLE\",\n  \"yearBuilt\": 2018,\n  \"parkingSpaces\": 1,\n  \"hasGarden\": false,\n  \"hasPool\": false,\n  \"realtor\": {\n    \"id\": 1\n  },\n  \"agency\": {\n    \"id\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/properties",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "Search Properties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/properties/search?city=New York&minPrice=500000&maxPrice=2000000&minBedrooms=2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties", "search"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "New York"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "500000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "2000000"
+                },
+                {
+                  "key": "minBedrooms",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Properties by City",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/properties/city/New York",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties", "city", "New York"]
+            }
+          }
+        },
+        {
+          "name": "Get Properties by Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/properties/status/AVAILABLE",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties", "status", "AVAILABLE"]
+            }
+          }
+        },
+        {
+          "name": "Get Properties by Realtor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/properties/realtor/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties", "realtor", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Property Status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/properties/1/status?status=SOLD",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "properties", "1", "status"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "SOLD"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
