@@ -88,5 +88,6 @@ public class RealEstateAgencyController {
     @GetMapping("/{id}/property-count")
     public ResponseEntity<Long> getPropertyCount(@PathVariable Long id) {
         return ResponseEntity.ok(agencyService.getPropertyCount(id));
+
     }
 }
